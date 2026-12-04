@@ -35,3 +35,29 @@ def test_cli_returns_error_for_missing_target(tmp_path: Path, capsys):
     captured = capsys.readouterr()
     assert result == 2
     assert "path does not exist" in captured.err
+
+
+def test_provider_probe_cli_json(monkeypatch, capsys):
+    from tushka_pqc import cli
+
+    monkeypatch.setattr(
+        cli,
+        "probe_openssl",
+        lambda executable, provider: {
+            "provider_requested": provider,
+            "openssl_version": "OpenSSL 3.5.10",
+            "status": "inventory_only",
+            "provider_listing": "default",
+            "kem_algorithm_listing": "ML-KEM-768",
+            "signature_algorithm_listing": "ML-DSA-65",
+            "command_errors": {},
+        },
+    )
+
+    result = main(["provider", "probe", "--format", "json"])
+
+    captured = capsys.readouterr()
+    report = json.loads(captured.out)
+    assert result == 0
+    assert report["status"] == "inventory_only"
+    assert report["provider_requested"] == "default"
