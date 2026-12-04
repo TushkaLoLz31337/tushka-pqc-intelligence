@@ -67,7 +67,9 @@ Example local OpenSSL provider inventory:
 
 ```bash
 tushka-pqc provider probe
-tushka-pqc provider probe --provider fips --format json\ntushka-pqc provider mlkem-self-test --parameter-set ML-KEM-1024 --format json\ntushka-pqc provider mldsa-self-test --parameter-set ML-DSA-87 --format json
+tushka-pqc provider probe --provider fips --format json
+tushka-pqc provider mlkem-self-test --parameter-set ML-KEM-1024 --format json
+tushka-pqc provider mldsa-self-test --parameter-set ML-DSA-87 --format json
 ```
 
 The provider probe lists locally advertised algorithms only. The ML-KEM self-test defaults to ML-KEM-1024 to align its baseline with the CNSA 2.0 NSS profile; ML-KEM-512 and ML-KEM-768 remain selectable for other profiles. It performs a real ephemeral round trip using OpenSSL 3.5+ and checks that a modified ciphertext does not reproduce the original shared secret. The ML-DSA self-test defaults to ML-DSA-87, creates an ephemeral signing key, verifies a generated signature, and confirms a modified signature is rejected. It emits no key material or shared secrets. This smoke test is not a complete FIPS 203 validation, does not establish FIPS 140 validation or approved-mode operation, and does not qualify the application for production security use. The same limitations apply to the ML-DSA smoke test: it is not a complete FIPS 204 conformance test or an application security qualification.
