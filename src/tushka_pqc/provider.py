@@ -64,9 +64,7 @@ def probe_openssl(
                 timeout=10,
             )
         except FileNotFoundError as exc:
-            raise ProviderProbeError(
-                f"OpenSSL executable not found: {executable}"
-            ) from exc
+            raise ProviderProbeError(f"OpenSSL executable not found: {executable}") from exc
         except subprocess.TimeoutExpired:
             errors[name] = "command timed out after 10 seconds"
             continue
