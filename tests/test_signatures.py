@@ -44,7 +44,7 @@ def test_mldsa_self_test_signs_verifies_and_rejects_modified_signature():
     assert report["algorithm"] == "ML-DSA-87"
     assert report["checks"]["valid_signature_verification"] == "passed"
     assert report["checks"]["modified_signature_rejection"] == "passed"
-    assert "signature" not in str(report)
+    assert "signature.bin" not in str(report)
 
 
 def test_mldsa_self_test_rejects_unsupported_parameter_set():

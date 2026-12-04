@@ -8,7 +8,7 @@ Tushka PQC is being built as a downloadable toolset for cryptographic discovery,
 
 **Development foundation — not production security software.**
 
-The current package provides a local CLI, a read-only heuristic inventory scanner, an OpenSSL provider capability listing, an ephemeral ML-KEM operational self-test, and an ephemeral ML-DSA operational self-test. The self-test performs key generation, encapsulation, decapsulation, and a modified-ciphertext implicit-rejection check using temporary files. It does not provide user key management, file encryption, signatures, TLS termination, certificate issuance, or production key management. Do not use it as a security boundary.
+The current package provides a local CLI, a read-only heuristic inventory scanner, an OpenSSL provider capability listing, and ephemeral ML-KEM and ML-DSA operational self-tests. The ML-KEM test exercises key generation, encapsulation, decapsulation, and modified-ciphertext handling; the ML-DSA test exercises key generation, signing, valid verification, and modified-signature rejection. Both use temporary files. The package does not yet provide user key management, file encryption, reusable signing workflows, TLS termination, certificate issuance, or production key management. Do not use it as a security boundary.
 
 ## Git SHA-256 repository compatibility
 
