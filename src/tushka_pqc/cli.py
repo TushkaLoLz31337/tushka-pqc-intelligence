@@ -7,6 +7,7 @@ from pathlib import Path
 
 from tushka_pqc import __version__
 from tushka_pqc.inventory import scan_path
+from tushka_pqc.kem import mlkem_self_test
 from tushka_pqc.provider import ProviderProbeError, probe_openssl
 
 
@@ -32,7 +33,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     provider = subparsers.add_parser(
         "provider",
-        help="Inspect locally available cryptographic provider capabilities.",
+        help="Inspect and test locally available cryptographic provider capabilities.",
     )
     provider_subparsers = provider.add_subparsers(dest="provider_command", required=True)
     probe = provider_subparsers.add_parser(
@@ -43,6 +44,19 @@ def build_parser() -> argparse.ArgumentParser:
     probe.add_argument("--provider", choices=("default", "fips"), default="default")
     probe.add_argument("--format", choices=("json", "text"), default="text")
     probe.add_argument("--output", type=Path)
+
+    mlkem = provider_subparsers.add_parser(
+        "mlkem-self-test",
+        help="Run an ephemeral ML-KEM round trip and modified-ciphertext check.",
+    )
+    mlkem.add_argument("--openssl", default="openssl", help="OpenSSL executable path.")
+    mlkem.add_argument(
+        "--parameter-set",
+        choices=("ML-KEM-512", "ML-KEM-768", "ML-KEM-1024"),
+        default="ML-KEM-768",
+    )
+    mlkem.add_argument("--format", choices=("json", "text"), default="text")
+    mlkem.add_argument("--output", type=Path)
     return parser
 
 
@@ -57,6 +71,34 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
 
     if args.command == "provider":
+        if args.provider_command == "mlkem-self-test":
+            try:
+                report = mlkem_self_test(args.openssl, args.parameter_set)
+            except (OSError, ValueError, ProviderProbeError) as exc:
+                print(f"error: {exc}", file=sys.stderr)
+                return 2
+
+            if args.format == "json":
+                rendered = json.dumps(report, indent=2)
+            else:
+                lines = [
+                    "Tushka PQC — ML-KEM operational self-test",
+                    f"Algorithm: {report['algorithm']}",
+                    f"OpenSSL: {report['openssl_version']}",
+                    f"Status: {report['status']}",
+                    "Checks:",
+                ]
+                lines.extend(
+                    f"- {name}: {status}" for name, status in report["checks"].items()
+                )
+                lines.append(
+                    "NOTICE: operational smoke test only; not FIPS validation or production qualification."
+                )
+                rendered = "\n".join(lines)
+
+            _write_output(rendered, args.output)
+            return 0
+
         try:
             report = probe_openssl(args.openssl, args.provider)
         except (OSError, ValueError, ProviderProbeError) as exc:

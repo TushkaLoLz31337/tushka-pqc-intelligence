@@ -8,7 +8,7 @@ Tushka PQC is being built as a downloadable toolset for cryptographic discovery,
 
 **Development foundation — not production security software.**
 
-The current package provides a local CLI, a read-only heuristic inventory scanner, and a read-only OpenSSL provider capability listing. It does not yet implement encryption, key generation, signatures, TLS termination, certificate issuance, or production key management. Do not use it as a security boundary.
+The current package provides a local CLI, a read-only heuristic inventory scanner, an OpenSSL provider capability listing, and an ephemeral ML-KEM operational self-test. The self-test performs key generation, encapsulation, decapsulation, and a modified-ciphertext implicit-rejection check using temporary files. It does not provide user key management, file encryption, signatures, TLS termination, certificate issuance, or production key management. Do not use it as a security boundary.
 
 ## Git SHA-256 repository compatibility
 
@@ -67,10 +67,10 @@ Example local OpenSSL provider inventory:
 
 ```bash
 tushka-pqc provider probe
-tushka-pqc provider probe --provider fips --format json
+tushka-pqc provider probe --provider fips --format json\ntushka-pqc provider mlkem-self-test --parameter-set ML-KEM-768 --format json
 ```
 
-The provider probe lists locally advertised algorithms only. It does not generate keys, perform signatures or key exchange, validate cryptographic correctness, or establish FIPS approval. An algorithm listing is not proof that an operation is available or safe to deploy.
+The provider probe lists locally advertised algorithms only. The ML-KEM self-test performs a real ephemeral round trip using OpenSSL 3.5+ and checks that a modified ciphertext does not reproduce the original shared secret. It emits no key material or shared secrets. This smoke test is not a complete FIPS 203 validation, does not establish FIPS 140 validation or approved-mode operation, and does not qualify the application for production security use.
 
 The scanner reads files and emits candidate findings. It does not prove that an algorithm is active, insecure in a particular deployment, or exploitable.
 
