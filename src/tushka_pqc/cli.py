@@ -53,7 +53,7 @@ def build_parser() -> argparse.ArgumentParser:
     mlkem.add_argument(
         "--parameter-set",
         choices=("ML-KEM-512", "ML-KEM-768", "ML-KEM-1024"),
-        default="ML-KEM-768",
+        default="ML-KEM-1024",
     )
     mlkem.add_argument("--format", choices=("json", "text"), default="text")
     mlkem.add_argument("--output", type=Path)

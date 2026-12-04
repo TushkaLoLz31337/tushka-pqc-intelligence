@@ -67,10 +67,10 @@ Example local OpenSSL provider inventory:
 
 ```bash
 tushka-pqc provider probe
-tushka-pqc provider probe --provider fips --format json\ntushka-pqc provider mlkem-self-test --parameter-set ML-KEM-768 --format json
+tushka-pqc provider probe --provider fips --format json\ntushka-pqc provider mlkem-self-test --parameter-set ML-KEM-1024 --format json
 ```
 
-The provider probe lists locally advertised algorithms only. The ML-KEM self-test performs a real ephemeral round trip using OpenSSL 3.5+ and checks that a modified ciphertext does not reproduce the original shared secret. It emits no key material or shared secrets. This smoke test is not a complete FIPS 203 validation, does not establish FIPS 140 validation or approved-mode operation, and does not qualify the application for production security use.
+The provider probe lists locally advertised algorithms only. The ML-KEM self-test defaults to ML-KEM-1024 to align its baseline with the CNSA 2.0 NSS profile; ML-KEM-512 and ML-KEM-768 remain selectable for other profiles. It performs a real ephemeral round trip using OpenSSL 3.5+ and checks that a modified ciphertext does not reproduce the original shared secret. It emits no key material or shared secrets. This smoke test is not a complete FIPS 203 validation, does not establish FIPS 140 validation or approved-mode operation, and does not qualify the application for production security use.
 
 The scanner reads files and emits candidate findings. It does not prove that an algorithm is active, insecure in a particular deployment, or exploitable.
 

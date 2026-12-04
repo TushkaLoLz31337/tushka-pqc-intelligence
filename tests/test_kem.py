@@ -39,7 +39,7 @@ def test_mlkem_self_test_runs_round_trip_and_modified_ciphertext_check():
     report = mlkem_self_test(runner=_fake_runner_factory())
 
     assert report["status"] == "passed"
-    assert report["algorithm"] == "ML-KEM-768"
+    assert report["algorithm"] == "ML-KEM-1024"
     assert report["checks"]["decapsulation_shared_secret_match"] == "passed"
     assert report["checks"]["modified_ciphertext_implicit_rejection"] == "passed"
     assert "shared-secret" not in str(report)
@@ -90,4 +90,4 @@ def test_mlkem_self_test_with_installed_openssl_when_supported():
 
     report = mlkem_self_test(executable=executable)
     assert report["status"] == "passed"
-    assert report["algorithm"] == "ML-KEM-768"
+    assert report["algorithm"] == "ML-KEM-1024"

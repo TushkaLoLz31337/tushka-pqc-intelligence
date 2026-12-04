@@ -24,12 +24,12 @@ The public announcement does not disclose enough technical detail to conclude th
 4. **Plan migration and exceptions:** record target standards profile, vendor support, hybrid requirements where applicable, test evidence, change window, rollback/containment plan, and accountable owner.
 5. **Verify after change:** re-scan and compare observed configurations and protocol behavior against the approved target profile. Never silently downgrade when a requested PQC operation is unavailable.
 
-CNSA 2.0 is the NSA suite for National Security Systems. Other deployments must select the applicable NIST, sector, contractual, and regional requirements rather than treating CNSA 2.0 as universally binding.
+CNSA 2.0 is the NSA suite for National Security Systems; its FAQ specifies ML-KEM-1024 for key establishment and ML-DSA-87 for general digital signatures, with LMS/XMSS also specified for firmware/software signing use cases. Other deployments must select the applicable NIST, sector, contractual, and regional requirements rather than treating CNSA 2.0 as universally binding.
 
 Primary references:
 - NSA: https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/
 - Joint ONCD/NSA/CISA: https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/
-- NIST IR 8547: https://csrc.nist.gov/pubs/ir/8547/final
+- NSA CNSA Suite 2.0 FAQ: https://www.nsa.gov/Portals/75/documents/CNSA%20Suite%20documents%2009-2026/CSI_CNSA_2.0_FAQ_.pdf\n- NIST IR 8547: https://csrc.nist.gov/pubs/ir/8547/final
 - FIPS 203: https://csrc.nist.gov/pubs/fips/203/final
 - FIPS 204: https://csrc.nist.gov/pubs/fips/204/final
 - FIPS 205: https://csrc.nist.gov/pubs/fips/205/final

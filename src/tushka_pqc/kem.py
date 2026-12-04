@@ -50,7 +50,7 @@ def _read_secret(path: Path, label: str) -> bytes:
 
 def mlkem_self_test(
     executable: str = "openssl",
-    parameter_set: str = "ML-KEM-768",
+    parameter_set: str = "ML-KEM-1024",
     *,
     runner: Any = subprocess.run,
 ) -> dict[str, Any]:

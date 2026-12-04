@@ -37,7 +37,7 @@ OpenSSL 3.5 documentation lists native ML-KEM support for all three parameter se
 
 OpenSSL 3.5.10 was listed as a security patch release dated 2026-12-01. The project must track the current supported patch release and security advisories; do not freeze the general-purpose runtime at an old patch merely because a FIPS module version is fixed.
 
-**Decision:** Primary target for the first native adapter prototype. The repository now contains an ephemeral ML-KEM operational smoke test using the explicitly selected OpenSSL default provider. It performs key generation, encapsulation, decapsulation, shared-secret equality comparison, and a modified-ciphertext check. It is not a complete FIPS 203 conformance test or a provider validation.
+**Decision:** Primary target for the first native adapter prototype. The repository now contains an ephemeral ML-KEM-1024 operational smoke test using the explicitly selected OpenSSL default provider. ML-KEM-1024 is the CNSA 2.0 parameter set for NSS key establishment; other deployments must select the parameter set required by their applicable profile. It performs key generation, encapsulation, decapsulation, shared-secret equality comparison, and a modified-ciphertext check. It is not a complete FIPS 203 conformance test or a provider validation.
 
 ### OpenSSL FIPS Provider 3.5.9 — optional compliance profile candidate
 
@@ -81,7 +81,7 @@ wolfProvider documents ML-KEM, ML-DSA, and SLH-DSA support through the OpenSSL 3
 ## Immediate implementation gates
 
 1. [x] Build a provider capability probe for OpenSSL and capture its version/provider details.
-2. [x] Test ML-KEM-768 key generation, encapsulation, and decapsulation locally; verify both parties derive the same secret and modified ciphertexts do not reproduce it. The repository includes mocked unit tests and an optional real-provider integration test that runs when OpenSSL 3.5+ is installed.
+2. [x] Test ML-KEM-1024 key generation, encapsulation, and decapsulation locally; verify both parties derive the same secret and modified ciphertexts do not reproduce it. The repository includes mocked unit tests and an optional real-provider integration test that runs when OpenSSL 3.5+ is installed.
 3. [ ] Add ML-DSA sign/verify and negative verification tests.
 4. [ ] Add SLH-DSA sign/verify tests, including realistic performance and signature-size measurements.
 5. [ ] Compare output interoperability with a second maintained implementation.
@@ -92,7 +92,7 @@ wolfProvider documents ML-KEM, ML-DSA, and SLH-DSA support through the OpenSSL 3
 
 - OpenSSL 3.5 documentation overview: https://docs.openssl.org/3.5/man7/
 - OpenSSL ML-KEM key management: https://docs.openssl.org/3.5/man7/EVP_PKEY-ML-KEM/
-- OpenSSL ML-KEM encapsulation: https://docs.openssl.org/3.5/man7/EVP_KEM-ML-KEM/
+- OpenSSL ML-KEM encapsulation: https://docs.openssl.org/3.5/man7/EVP_KEM-ML-KEM/\n- NSA CNSA Suite 2.0 and Quantum Computing FAQ: https://www.nsa.gov/Portals/75/documents/CNSA%20Suite%20documents%2009-2026/CSI_CNSA_2.0_FAQ_.pdf
 - OpenSSL pkeyutl KEM operations: https://docs.openssl.org/3.5/man1/openssl-pkeyutl/
 - OpenSSL ML-DSA: https://docs.openssl.org/3.5/man7/EVP_PKEY-ML-DSA/
 - OpenSSL 3.5 release notes: https://openssl-library.org/news/openssl-3.5-notes/
