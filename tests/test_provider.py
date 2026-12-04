@@ -10,20 +10,12 @@ def test_probe_reports_provider_inventory_without_claiming_validation():
 
     def fake_runner(command, **kwargs):
         calls.append((command, kwargs))
-        if command[1] == "version":
-            key = "version"
-        elif command[2] == "-providers":
-            key = "providers"
-        elif command[2] == "-kem-algorithms":
-            key = "kem_algorithms"
-        else:
-            key = "signature_algorithms"
         output = {
             "version": "OpenSSL 3.5.10 1 Dec 2026",
             "providers": "Providers:\n  default",
             "kem_algorithms": "{ ML-KEM-768 } @ default",
             "signature_algorithms": "{ ML-DSA-65 } @ default",
-        }[key]
+        }[command[1] if command[1] == "version" else command[2]]
         return subprocess.CompletedProcess(command, 0, output, "")
 
     report = probe_openssl(runner=fake_runner)
