@@ -22,9 +22,7 @@ def test_cli_writes_report_to_file(tmp_path: Path):
     source.write_text('key_type = "ML-KEM"\n', encoding="utf-8")
     output = tmp_path / "report.json"
 
-    result = main(
-        ["scan", str(tmp_path), "--format", "json", "--output", str(output)]
-    )
+    result = main(["scan", str(tmp_path), "--format", "json", "--output", str(output)])
 
     assert result == 0
     report = json.loads(output.read_text(encoding="utf-8"))
