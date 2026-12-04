@@ -23,7 +23,9 @@ def _fake_runner_factory(*, accept_modified=False, unexpected_verify_error=False
         elif command[1] == "pkeyutl" and "-verify" in command:
             signature = Path(command[command.index("-sigfile") + 1]).read_bytes()
             if signature == b"signature" or accept_modified:
-                return subprocess.CompletedProcess(command, 0, "Signature Verified Successfully", "")
+                return subprocess.CompletedProcess(
+                    command, 0, "Signature Verified Successfully", ""
+                )
             if unexpected_verify_error:
                 return subprocess.CompletedProcess(command, 1, "", "permission denied")
             return subprocess.CompletedProcess(
