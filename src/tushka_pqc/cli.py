@@ -107,7 +107,7 @@ def main(argv: list[str] | None = None) -> int:
                     "NOTICE: operational smoke test only; not FIPS validation or "
                     "production qualification."
                 )
-                rendered = "\\n".join(lines)
+                rendered = "\n".join(lines)
 
             _write_output(rendered, args.output)
             return 0
