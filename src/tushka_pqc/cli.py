@@ -30,7 +30,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.format == "json":
             rendered = json.dumps(report, indent=2)
         else:
-            rendered = "\\n".join([
+            rendered = "\n".join([
                 "Tushka PQC — cryptographic inventory (heuristic)",
                 f"Target: {report['target']}",
                 f"Files inspected: {report['files_inspected']}",
@@ -40,7 +40,7 @@ def main(argv: list[str] | None = None) -> int:
                 *[f"- [{f['confidence']}] {f['category']}: {f['indicator']} ({f['path']}:{f['line']})" for f in report["findings"]]
             ])
         if args.output:
-            args.output.write_text(rendered + "\\n", encoding="utf-8")
+            args.output.write_text(rendered + "\n", encoding="utf-8")
         else:
             print(rendered)
         return 0
