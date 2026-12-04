@@ -92,7 +92,8 @@ def main(argv: list[str] | None = None) -> int:
                     f"- {name}: {status}" for name, status in report["checks"].items()
                 )
                 lines.append(
-                    "NOTICE: operational smoke test only; not FIPS validation or production qualification."
+                    "NOTICE: operational smoke test only; not FIPS validation or "
+                    "production qualification."
                 )
                 rendered = "\n".join(lines)
 
