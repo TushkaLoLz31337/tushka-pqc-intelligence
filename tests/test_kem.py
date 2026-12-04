@@ -1,3 +1,5 @@
+import re
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -66,3 +68,26 @@ def test_mlkem_self_test_detects_modified_ciphertext_rejection_failure():
         mlkem_self_test(
             runner=_fake_runner_factory(accept_modified_as_original=True)
         )
+
+
+def test_mlkem_self_test_with_installed_openssl_when_supported():
+    executable = shutil.which("openssl")
+    if executable is None:
+        pytest.skip("OpenSSL is not installed")
+
+    version_result = subprocess.run(
+        [executable, "version"],
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=10,
+    )
+    match = re.search(r"OpenSSL\s+(\d+)\.(\d+)\.(\d+)", version_result.stdout)
+    if version_result.returncode != 0 or match is None:
+        pytest.skip("OpenSSL version could not be determined")
+    if tuple(int(part) for part in match.groups()) < (3, 5, 0):
+        pytest.skip("OpenSSL 3.5.0 or newer is required for the integration test")
+
+    report = mlkem_self_test(executable=executable)
+    assert report["status"] == "passed"
+    assert report["algorithm"] == "ML-KEM-768"

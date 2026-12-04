@@ -2,7 +2,7 @@
 
 **Decision record:** ADR-0001  
 **Reviewed:** 2026-12-04  
-**Status:** OpenSSL selected as the primary integration target; implementation and qualification remain pending.
+**Status:** OpenSSL selected as the primary integration target; first ML-KEM operation smoke test implemented; full implementation and qualification remain pending.
 
 ## Executive decision
 
@@ -37,7 +37,7 @@ OpenSSL 3.5 documentation lists native ML-KEM support for all three parameter se
 
 OpenSSL 3.5.10 was listed as a security patch release dated 2026-12-01. The project must track the current supported patch release and security advisories; do not freeze the general-purpose runtime at an old patch merely because a FIPS module version is fixed.
 
-**Decision:** Primary target for the first native adapter prototype. Build an explicit capability probe and ML-KEM round-trip test before implementing file encryption or long-lived key storage.
+**Decision:** Primary target for the first native adapter prototype. The repository now contains an ephemeral ML-KEM operational smoke test using the explicitly selected OpenSSL default provider. It performs key generation, encapsulation, decapsulation, shared-secret equality comparison, and a modified-ciphertext check. It is not a complete FIPS 203 conformance test or a provider validation.
 
 ### OpenSSL FIPS Provider 3.5.9 — optional compliance profile candidate
 
@@ -69,7 +69,7 @@ wolfProvider documents ML-KEM, ML-DSA, and SLH-DSA support through the OpenSSL 3
 ## Selected integration architecture
 
 - Keep the existing Python CLI and read-only inventory engine.
-- Add a narrow native-provider adapter boundary. The first prototype may use a small native helper or carefully reviewed binding; do not expose raw provider internals throughout the Python application.
+- Add a narrow native-provider adapter boundary. The current adapter invokes OpenSSL's documented command-line interface; do not expose raw provider internals throughout the Python application.
 - Detect provider version, loaded providers, available algorithm names, supported parameter sets, and required operations at runtime.
 - Emit a machine-readable capability report including provider identity and version. Do not report an algorithm as usable until an actual operation self-test succeeds.
 - Keep algorithm selection explicit. Unsupported requested operations fail closed with a clear error.
@@ -80,19 +80,20 @@ wolfProvider documents ML-KEM, ML-DSA, and SLH-DSA support through the OpenSSL 3
 
 ## Immediate implementation gates
 
-1. Build a provider capability probe for OpenSSL and capture its version/provider details.
-2. Test ML-KEM-768 key generation, encapsulation, and decapsulation locally; verify both parties derive the same secret and reject modified ciphertexts.
-3. Add ML-DSA sign/verify and negative verification tests.
-4. Add SLH-DSA sign/verify tests, including realistic performance and signature-size measurements.
-5. Compare output interoperability with a second maintained implementation.
-6. Verify provider license, build provenance, platform support, and binary packaging before bundling.
-7. Add fuzzing, sanitizers where available, dependency scanning, and independent cryptographic review before any security-use claim.
+1. [x] Build a provider capability probe for OpenSSL and capture its version/provider details.
+2. [x] Test ML-KEM-768 key generation, encapsulation, and decapsulation locally; verify both parties derive the same secret and modified ciphertexts do not reproduce it. The repository includes mocked unit tests and an optional real-provider integration test that runs when OpenSSL 3.5+ is installed.
+3. [ ] Add ML-DSA sign/verify and negative verification tests.
+4. [ ] Add SLH-DSA sign/verify tests, including realistic performance and signature-size measurements.
+5. [ ] Compare output interoperability with a second maintained implementation.
+6. [ ] Verify provider license, build provenance, platform support, and binary packaging before bundling.
+7. [ ] Add fuzzing, sanitizers where available, dependency scanning, and independent cryptographic review before any security-use claim.
 
 ## Sources reviewed
 
 - OpenSSL 3.5 documentation overview: https://docs.openssl.org/3.5/man7/
 - OpenSSL ML-KEM key management: https://docs.openssl.org/3.5/man7/EVP_PKEY-ML-KEM/
 - OpenSSL ML-KEM encapsulation: https://docs.openssl.org/3.5/man7/EVP_KEM-ML-KEM/
+- OpenSSL pkeyutl KEM operations: https://docs.openssl.org/3.5/man1/openssl-pkeyutl/
 - OpenSSL ML-DSA: https://docs.openssl.org/3.5/man7/EVP_PKEY-ML-DSA/
 - OpenSSL 3.5 release notes: https://openssl-library.org/news/openssl-3.5-notes/
 - NIST CMVP certificate #5586: https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5586
