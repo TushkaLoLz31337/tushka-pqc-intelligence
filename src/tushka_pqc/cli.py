@@ -80,7 +80,8 @@ def main(argv: list[str] | None = None) -> int:
                 value = report[key]
                 lines.append(f"{label}:\n{value}" if value else f"{label}: unavailable")
             if report["command_errors"]:
-                lines.append(f"Command errors: {json.dumps(report['command_errors'], sort_keys=True)}")
+                error_text = json.dumps(report["command_errors"], sort_keys=True)
+                lines.append(f"Command errors: {error_text}")
             rendered = "\n".join(lines)
 
         _write_output(rendered, args.output)
