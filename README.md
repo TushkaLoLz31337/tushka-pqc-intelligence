@@ -16,6 +16,20 @@ This repository is intended to use GitHub's SHA-256 object format. SHA-256 Git r
 
 SHA-256 Git object IDs are separate from cryptographic algorithms used by the application. They do not, by themselves, make the application post-quantum secure.
 
+
+## Git SHA-256 repository compatibility
+
+This repository was created with GitHub's SHA-256 Git object format. This is distinct from the cryptographic algorithms implemented by the application: it protects Git object identity/integrity and does not itself make application encryption post-quantum secure.
+
+GitHub announced SHA-256 repository support as a public preview on December 3, 2026. The format is fixed at repository creation and cannot be converted in place. SHA-256 Git object IDs are 64 hexadecimal characters; tooling must not assume the 40-character SHA-1 length. Use Git 2.30+ generally and Git 2.41+ to clone an empty SHA-256 repository. GitHub's docs warn that push/fetch between SHA-1 and SHA-256 repositories is not supported.
+
+Before using a Git client, SDK, webhook consumer, or CI action, verify SHA-256 object-format support. Check a local clone with `git rev-parse --show-object-format`; use GitHub's repository hash-algorithm REST endpoint to confirm the remote. Do not infer the algorithm solely from an object ID's length.
+
+References:
+- https://blog.github.com/changelog/2026-12-03-sha-256-git-repositories-are-now-in-public-preview/
+- https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories#about-sha-256-repositories
+- https://docs.github.com/en/rest/repos/repos#get-the-hash-algorithm-for-a-repository
+
 ## Design commitments
 
 1. Never invent cryptographic algorithms or protocols.
