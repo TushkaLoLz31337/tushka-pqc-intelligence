@@ -14,9 +14,11 @@ The product is an independently downloadable, local-first tool. It must not requ
 6. **Local key and data lifecycle** — OS keystores, hardware-backed options where available, authenticated formats, backups, and recovery.
 7. **Distribution and update trust** — signed artifacts, checksums, SBOM, provenance, and reproducible builds.
 
-## Provider selection principles
+## Provider direction
 
-No provider is selected solely because it exposes a PQC API. Evaluate supported algorithms and parameter sets, standards conformance, release cadence, security advisories, platform support, licensing, side-channel posture, interoperability, FIPS validation scope (if any), and long-term maintenance.
+The primary integration target is OpenSSL 3.5+ native provider/EVP APIs for finalized NIST PQC algorithms. The optional FIPS deployment profile must use the exact validated module and configuration documented for NIST CMVP certificate #5586; this does not validate the Tushka application. wolfProvider remains a secondary candidate for later comparison. oqs-provider/liboqs is reserved for isolated experimental or interoperability work, not as a silent replacement for native standardized implementations.
+
+See [PROVIDER_EVALUATION.md](PROVIDER_EVALUATION.md) for the dated decision record, candidate limitations, sources, and qualification gates.
 
 No custom cryptography. No automatic downgrade. If a requested operation is unavailable, fail closed and explain why.
 

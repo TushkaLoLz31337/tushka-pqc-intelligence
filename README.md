@@ -48,13 +48,17 @@ References:
 - NIST FIPS 205 — SLH-DSA
 - NIST IR 8547 — transition guidance
 
+## Cryptographic provider decision
+
+OpenSSL 3.5+ native provider/EVP APIs are the primary integration target. The optional FIPS deployment profile is separately gated and must follow the exact NIST CMVP certificate and security policy; it does not make this application FIPS validated. See [the provider evaluation](docs/PROVIDER_EVALUATION.md).
+
 ## Quick start
 
 Requires Python 3.11 or newer.
 
 ```bash
 python -m venv .venv
-. .venv/bin/activate          # Windows: .venv\Scripts\activate
+. .venv/bin/activate          # Windows: .venv\\Scripts\\activate
 python -m pip install -e ".[dev]"
 tushka-pqc --help
 pytest

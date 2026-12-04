@@ -9,9 +9,9 @@ This roadmap is directional, not a promise of delivery dates. Security gates tak
 - [x] Read-only heuristic source scanner
 - [x] Threat model and security policy
 - [x] Initial tests and CI workflow
-- [ ] SHA-256-aware CI proven green
-- [ ] Canonical license and release metadata review
-- [ ] JSON schemas and documentation consistency review
+- [x] SHA-256-aware CI proven green
+- [x] Canonical license and release metadata review
+- [x] JSON schemas and documentation consistency review
 
 ## 0.2 — Inventory quality
 
@@ -32,7 +32,8 @@ This roadmap is directional, not a promise of delivery dates. Security gates tak
 
 ## 0.4 — Provider-backed PQC operations (security-gated)
 
-- [ ] Provider selection review: support, lifecycle, licensing, platform coverage
+- [x] Provider evaluation documented; OpenSSL native provider selected as primary integration target
+- [ ] Provider capability probe and supported-version detection
 - [ ] ML-KEM implementation through a maintained provider
 - [ ] ML-DSA and SLH-DSA implementation through a maintained provider
 - [ ] Official test vectors and cross-implementation interoperability
