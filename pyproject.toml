@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tushka-pqc-intelligence"
+version = "0.1.0.dev0"
+description = "Independent local-first post-quantum cryptography inventory and migration toolkit"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "TushkaLoLz31337" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.8", "build>=1.2"]
+
+[project.scripts]
+tushka-pqc = "tushka_pqc.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tushka_pqc"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
