@@ -28,7 +28,6 @@ jobs:
           git checkout -B main FETCH_HEAD
           git rev-parse --show-object-format
           test "$(git rev-parse --show-object-format)" = "sha256"
-          echo "GITHUB_WORKSPACE=$GITHUB_WORKSPACE/repo" >> "$GITHUB_ENV"
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: ${{ matrix.python-version }}
