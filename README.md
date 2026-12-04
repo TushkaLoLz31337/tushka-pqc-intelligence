@@ -8,14 +8,7 @@ Tushka PQC is being built as a downloadable toolset for cryptographic discovery,
 
 **Development foundation — not production security software.**
 
-The initial package provides a local CLI and read-only heuristic inventory scanner. It does not yet implement encryption, key generation, signatures, TLS termination, certificate issuance, or production key management. Do not use it as a security boundary.
-
-## Git repository integrity
-
-This repository is intended to use GitHub's SHA-256 object format. SHA-256 Git repositories are currently a GitHub public-preview feature. Object IDs are 64 hexadecimal characters; tools must not assume 40-character IDs. Git 2.30+ is required, and Git 2.41+ is required to clone an empty SHA-256 repository. The object format cannot be changed after repository creation. See [GitHub's documentation](https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories#about-sha-256-repositories).
-
-SHA-256 Git object IDs are separate from cryptographic algorithms used by the application. They do not, by themselves, make the application post-quantum secure.
-
+The current package provides a local CLI, a read-only heuristic inventory scanner, and a read-only OpenSSL provider capability listing. It does not yet implement encryption, key generation, signatures, TLS termination, certificate issuance, or production key management. Do not use it as a security boundary.
 
 ## Git SHA-256 repository compatibility
 
@@ -64,17 +57,26 @@ tushka-pqc --help
 pytest
 ```
 
-Example inventory:
+Example source inventory:
 
 ```bash
 tushka-pqc scan ./path/to/project --format json --output pqc-inventory.json
 ```
 
+Example local OpenSSL provider inventory:
+
+```bash
+tushka-pqc provider probe
+tushka-pqc provider probe --provider fips --format json
+```
+
+The provider probe lists locally advertised algorithms only. It does not generate keys, perform signatures or key exchange, validate cryptographic correctness, or establish FIPS approval. An algorithm listing is not proof that an operation is available or safe to deploy.
+
 The scanner reads files and emits candidate findings. It does not prove that an algorithm is active, insecure in a particular deployment, or exploitable.
 
 ## Roadmap
 
-See [ROADMAP.md](ROADMAP.md), [THREAT_MODEL.md](docs/THREAT_MODEL.md), and [NSA_TRANSITION_RESPONSE.md](docs/NSA_TRANSITION_RESPONSE.md).
+See [ROADMAP.md](ROADMAP.md), [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md), and [docs/NSA_TRANSITION_RESPONSE.md](docs/NSA_TRANSITION_RESPONSE.md).
 
 ## Security
 
