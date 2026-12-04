@@ -88,9 +88,7 @@ def main(argv: list[str] | None = None) -> int:
                     f"Status: {report['status']}",
                     "Checks:",
                 ]
-                lines.extend(
-                    f"- {name}: {status}" for name, status in report["checks"].items()
-                )
+                lines.extend(f"- {name}: {status}" for name, status in report["checks"].items())
                 lines.append(
                     "NOTICE: operational smoke test only; not FIPS validation or "
                     "production qualification."

@@ -65,9 +65,7 @@ def test_mlkem_self_test_fails_when_shared_secrets_do_not_match():
 
 def test_mlkem_self_test_detects_modified_ciphertext_rejection_failure():
     with pytest.raises(ProviderProbeError, match="implicit-rejection check failed"):
-        mlkem_self_test(
-            runner=_fake_runner_factory(accept_modified_as_original=True)
-        )
+        mlkem_self_test(runner=_fake_runner_factory(accept_modified_as_original=True))
 
 
 def test_mlkem_self_test_with_installed_openssl_when_supported():

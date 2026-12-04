@@ -61,9 +61,7 @@ def mlkem_self_test(
     This is an operational smoke test, not a FIPS validation or full conformance test.
     """
     if parameter_set not in SUPPORTED_PARAMETER_SETS:
-        raise ValueError(
-            "parameter_set must be one of " + ", ".join(SUPPORTED_PARAMETER_SETS)
-        )
+        raise ValueError("parameter_set must be one of " + ", ".join(SUPPORTED_PARAMETER_SETS))
 
     version_result = _run([executable, "version"], runner=runner, timeout=10)
     version = (version_result.stdout or "").strip()
