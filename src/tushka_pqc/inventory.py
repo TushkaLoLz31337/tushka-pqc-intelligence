@@ -5,15 +5,15 @@ import re
 from pathlib import Path
 
 PATTERNS = (
-    ("public-key", "RSA", r"\\bRSA(?:\\s*[-_]?\\s*(?:2048|3072|4096))?\\b|rsa_(?:generate|encrypt|decrypt|sign|verify)"),
-    ("public-key", "Elliptic-curve cryptography", r"\\b(?:ECDSA|ECDH|Ed25519|X25519|secp256r1|prime256v1)\\b"),
-    ("key-exchange", "Diffie-Hellman", r"\\b(?:DH|DHE|ECDHE)\\b"),
-    ("symmetric", "AES", r"\\bAES(?:[-_ ]?(?:128|192|256))?\\b"),
-    ("hash", "SHA-1", r"\\bSHA[-_]?1\\b"),
-    ("hash", "SHA-2", r"\\bSHA[-_]?(?:224|256|384|512)\\b"),
-    ("pqc", "ML-KEM", r"\\bML[-_]?KEM\\b"),
-    ("pqc", "ML-DSA", r"\\bML[-_]?DSA\\b"),
-    ("pqc", "SLH-DSA", r"\\bSLH[-_]?DSA\\b"),
+    ("public-key", "RSA", r"\bRSA(?:\s*[-_]?\s*(?:2048|3072|4096))?\b|rsa_(?:generate|encrypt|decrypt|sign|verify)"),
+    ("public-key", "Elliptic-curve cryptography", r"\b(?:ECDSA|ECDH|Ed25519|X25519|secp256r1|prime256v1)\b"),
+    ("key-exchange", "Diffie-Hellman", r"\b(?:DH|DHE|ECDHE)\b"),
+    ("symmetric", "AES", r"\bAES(?:[-_ ]?(?:128|192|256))?\b"),
+    ("hash", "SHA-1", r"\bSHA[-_]?1\b"),
+    ("hash", "SHA-2", r"\bSHA[-_]?(?:224|256|384|512)\b"),
+    ("pqc", "ML-KEM", r"\bML[-_]?KEM\b"),
+    ("pqc", "ML-DSA", r"\bML[-_]?DSA\b"),
+    ("pqc", "SLH-DSA", r"\bSLH[-_]?DSA\b"),
 )
 SKIP_DIRS = {".git", ".venv", "venv", "__pycache__", "node_modules", ".tox", "dist", "build"}
 TEXT_SUFFIXES = {".py", ".toml", ".cfg", ".ini", ".yaml", ".yml", ".json", ".xml", ".properties", ".conf", ".cnf", ".md", ".txt", ".java", ".go", ".rs", ".js", ".ts", ".c", ".h", ".cpp", ".hpp", ".sh", ".ps1", ".gradle"}
