@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/TushkaLoLz31337/tushka-pqc-intelligence/blob/main/schemas/inventory.schema.json",
+  "title": "Tushka PQC Inventory Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "scanner", "scanner_version", "target", "files_inspected", "files_skipped", "findings", "limitations"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "scanner": {"const": "tushka-pqc-inventory"},
+    "scanner_version": {"type": "string"},
+    "target": {"type": "string"},
+    "files_inspected": {"type": "integer", "minimum": 0},
+    "files_skipped": {"type": "integer", "minimum": 0},
+    "findings": {"type": "array", "items": {"$ref": "finding.schema.json"}},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  }
+}

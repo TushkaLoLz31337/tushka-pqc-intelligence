@@ -1,8 +1,8 @@
 # NSA PQC Transition Response
 
-The NSA's December 2026 public guidance calls for accelerated PQC transition in National Security Systems and emphasizes cryptographic inventory, prioritization, crypto agility, and difficult-to-update hardware and firmware trust dependencies.
+The NSA's December 2026 public guidance calls for accelerated post-quantum cryptography transition in National Security Systems (NSS) and emphasizes cryptographic inventory, prioritization, crypto agility, and difficult-to-update hardware and firmware trust dependencies.
 
-This is an independent engineering response. It does not speak for NSA, NIST, CISA, or any government and does not claim that every public or private system is subject to CNSA 2.0.
+This is an independent engineering response. It does not speak for NSA, NIST, CISA, ONCD, or any government and does not claim that every public or private system is subject to CNSA 2.0.
 
 | Concern | Planned capability | Status |
 |---|---|---|

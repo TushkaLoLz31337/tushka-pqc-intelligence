@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/TushkaLoLz31337/tushka-pqc-intelligence/blob/main/schemas/finding.schema.json",
+  "title": "Tushka PQC Inventory Finding",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["category", "indicator", "path", "line", "confidence", "evidence", "file_sha256"],
+  "properties": {
+    "category": {"type": "string"},
+    "indicator": {"type": "string"},
+    "path": {"type": "string"},
+    "line": {"type": "integer", "minimum": 1},
+    "confidence": {"enum": ["low", "medium", "high"]},
+    "evidence": {"type": "string"},
+    "file_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  }
+}
