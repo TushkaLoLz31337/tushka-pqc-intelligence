@@ -8,7 +8,7 @@ Tushka PQC is being built as a downloadable toolset for cryptographic discovery,
 
 **Development foundation — not production security software.**
 
-The current package provides a local CLI, a read-only heuristic inventory scanner, an OpenSSL provider capability listing, and an ephemeral ML-KEM operational self-test. The self-test performs key generation, encapsulation, decapsulation, and a modified-ciphertext implicit-rejection check using temporary files. It does not provide user key management, file encryption, signatures, TLS termination, certificate issuance, or production key management. Do not use it as a security boundary.
+The current package provides a local CLI, a read-only heuristic inventory scanner, an OpenSSL provider capability listing, an ephemeral ML-KEM operational self-test, and an ephemeral ML-DSA operational self-test. The self-test performs key generation, encapsulation, decapsulation, and a modified-ciphertext implicit-rejection check using temporary files. It does not provide user key management, file encryption, signatures, TLS termination, certificate issuance, or production key management. Do not use it as a security boundary.
 
 ## Git SHA-256 repository compatibility
 
@@ -67,10 +67,10 @@ Example local OpenSSL provider inventory:
 
 ```bash
 tushka-pqc provider probe
-tushka-pqc provider probe --provider fips --format json\ntushka-pqc provider mlkem-self-test --parameter-set ML-KEM-1024 --format json
+tushka-pqc provider probe --provider fips --format json\ntushka-pqc provider mlkem-self-test --parameter-set ML-KEM-1024 --format json\ntushka-pqc provider mldsa-self-test --parameter-set ML-DSA-87 --format json
 ```
 
-The provider probe lists locally advertised algorithms only. The ML-KEM self-test defaults to ML-KEM-1024 to align its baseline with the CNSA 2.0 NSS profile; ML-KEM-512 and ML-KEM-768 remain selectable for other profiles. It performs a real ephemeral round trip using OpenSSL 3.5+ and checks that a modified ciphertext does not reproduce the original shared secret. It emits no key material or shared secrets. This smoke test is not a complete FIPS 203 validation, does not establish FIPS 140 validation or approved-mode operation, and does not qualify the application for production security use.
+The provider probe lists locally advertised algorithms only. The ML-KEM self-test defaults to ML-KEM-1024 to align its baseline with the CNSA 2.0 NSS profile; ML-KEM-512 and ML-KEM-768 remain selectable for other profiles. It performs a real ephemeral round trip using OpenSSL 3.5+ and checks that a modified ciphertext does not reproduce the original shared secret. The ML-DSA self-test defaults to ML-DSA-87, creates an ephemeral signing key, verifies a generated signature, and confirms a modified signature is rejected. It emits no key material or shared secrets. This smoke test is not a complete FIPS 203 validation, does not establish FIPS 140 validation or approved-mode operation, and does not qualify the application for production security use. The same limitations apply to the ML-DSA smoke test: it is not a complete FIPS 204 conformance test or an application security qualification.
 
 The scanner reads files and emits candidate findings. It does not prove that an algorithm is active, insecure in a particular deployment, or exploitable.
 

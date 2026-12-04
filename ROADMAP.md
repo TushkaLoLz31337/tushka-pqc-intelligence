@@ -35,7 +35,7 @@ This roadmap is directional, not a promise of delivery dates. Security gates tak
 - [x] Provider evaluation documented; OpenSSL native provider selected as primary integration target
 - [ ] Provider capability probe and supported-version detection
 - [ ] ML-KEM implementation through a maintained provider
-- [ ] ML-DSA and SLH-DSA implementation through a maintained provider
+- [x] ML-DSA-87 operational smoke test through OpenSSL 3.5+ (ephemeral signing + valid/modified signature verification)\n- [ ] SLH-DSA implementation through a maintained provider
 - [ ] Official test vectors and cross-implementation interoperability
 - [ ] Hybrid key establishment design review
 - [ ] Key lifecycle, storage, zeroization, entropy, and downgrade review

@@ -9,6 +9,7 @@ from tushka_pqc import __version__
 from tushka_pqc.inventory import scan_path
 from tushka_pqc.kem import mlkem_self_test
 from tushka_pqc.provider import ProviderProbeError, probe_openssl
+from tushka_pqc.signatures import mldsa_self_test
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -57,6 +58,19 @@ def build_parser() -> argparse.ArgumentParser:
     )
     mlkem.add_argument("--format", choices=("json", "text"), default="text")
     mlkem.add_argument("--output", type=Path)
+
+    mldsa = provider_subparsers.add_parser(
+        "mldsa-self-test",
+        help="Run an ephemeral ML-DSA sign/verify and modified-signature check.",
+    )
+    mldsa.add_argument("--openssl", default="openssl", help="OpenSSL executable path.")
+    mldsa.add_argument(
+        "--parameter-set",
+        choices=("ML-DSA-44", "ML-DSA-65", "ML-DSA-87"),
+        default="ML-DSA-87",
+    )
+    mldsa.add_argument("--format", choices=("json", "text"), default="text")
+    mldsa.add_argument("--output", type=Path)
     return parser
 
 
@@ -71,6 +85,33 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
 
     if args.command == "provider":
+        if args.provider_command == "mldsa-self-test":
+            try:
+                report = mldsa_self_test(args.openssl, args.parameter_set)
+            except (OSError, ValueError, ProviderProbeError) as exc:
+                print(f"error: {exc}", file=sys.stderr)
+                return 2
+
+            if args.format == "json":
+                rendered = json.dumps(report, indent=2)
+            else:
+                lines = [
+                    "Tushka PQC — ML-DSA operational self-test",
+                    f"Algorithm: {report['algorithm']}",
+                    f"OpenSSL: {report['openssl_version']}",
+                    f"Status: {report['status']}",
+                    "Checks:",
+                ]
+                lines.extend(f"- {name}: {status}" for name, status in report["checks"].items())
+                lines.append(
+                    "NOTICE: operational smoke test only; not FIPS validation or "
+                    "production qualification."
+                )
+                rendered = "\\n".join(lines)
+
+            _write_output(rendered, args.output)
+            return 0
+
         if args.provider_command == "mlkem-self-test":
             try:
                 report = mlkem_self_test(args.openssl, args.parameter_set)

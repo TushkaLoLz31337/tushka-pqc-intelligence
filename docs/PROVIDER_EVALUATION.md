@@ -82,7 +82,7 @@ wolfProvider documents ML-KEM, ML-DSA, and SLH-DSA support through the OpenSSL 3
 
 1. [x] Build a provider capability probe for OpenSSL and capture its version/provider details.
 2. [x] Test ML-KEM-1024 key generation, encapsulation, and decapsulation locally; verify both parties derive the same secret and modified ciphertexts do not reproduce it. The repository includes mocked unit tests and an optional real-provider integration test that runs when OpenSSL 3.5+ is installed.
-3. [ ] Add ML-DSA sign/verify and negative verification tests.
+3. [x] Add ML-DSA-87 sign/verify and negative verification tests through the explicitly selected OpenSSL default provider; other parameter sets remain selectable.
 4. [ ] Add SLH-DSA sign/verify tests, including realistic performance and signature-size measurements.
 5. [ ] Compare output interoperability with a second maintained implementation.
 6. [ ] Verify provider license, build provenance, platform support, and binary packaging before bundling.
